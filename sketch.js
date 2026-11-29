@@ -1,6 +1,5 @@
-// 웹앱 주소. GitHub Pages 에 올린 뒤 실제 주소로 바꾸세요. 예: "https://아이디.github.io/Shadow1/"
-// 지금 값은 두 폴더가 나란히 있을 때(내 컴퓨터, 같은 계정의 GitHub Pages) 바로 열리는 상대 경로예요.
-const APP_URL = "../Shadow1/";
+// 웹앱 주소 (웹앱 저장소 Fromo 의 GitHub Pages)
+const APP_URL = "https://seohj42.github.io/Fromo/";
 
 document.querySelectorAll("[data-app-link]").forEach((a) => {
   a.href = APP_URL;
