@@ -28,12 +28,12 @@ tabs.forEach((t) =>
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1), true));
 showPage(location.hash.slice(1), false);
 
-// PPT 이미지 불러오기: slides/01.png 부터 없는 번호가 나올 때까지
+// PPT 이미지 불러오기: slides/01.jpg 부터 없는 번호가 나올 때까지
 (async () => {
   const box = document.getElementById("slides");
   const imgs = [];
   for (let i = 1; i <= 99; i++) {
-    const src = "slides/" + String(i).padStart(2, "0") + ".png";
+    const src = "slides/" + String(i).padStart(2, "0") + ".jpg";
     const img = await new Promise((done) => {
       const im = new Image();
       im.onload = () => done(im);

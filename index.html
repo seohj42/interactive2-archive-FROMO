@@ -28,9 +28,15 @@
 
     <main>
       <!-- 페이지 1: PPT
-           PPT 를 이미지로 내보내서 slides/ 폴더에 01.png, 02.png, 03.png … 순서대로 넣으면 자동으로 이어 붙여져요 -->
+           slides/ 폴더의 01.jpg, 02.jpg … 를 순서대로 이어 붙여요. 원본 PDF 는 slides/FROMO.pdf (PDF 저장 버튼) -->
       <section class="page" id="ppt" data-page>
-        <h2 class="page-title">PPT</h2>
+        <div class="page-head">
+          <h2 class="page-title">PPT</h2>
+          <a class="btn-sub" href="slides/FROMO.pdf" download="FROMO.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            PDF 저장
+          </a>
+        </div>
         <div class="slides" id="slides">
           <div class="slides-empty"></div>
         </div>
