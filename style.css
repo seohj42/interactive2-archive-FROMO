@@ -372,6 +372,9 @@ main {
 
   .print-link img {
     width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #000;
     margin-bottom: 8px;
     border-radius: 12px;
     border: 1px solid var(--line);
