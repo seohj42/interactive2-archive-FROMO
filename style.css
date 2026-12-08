@@ -382,6 +382,10 @@ main {
     margin-top: 22px;
   }
 
+  .sheet .site-url + .slide {
+    margin-top: 16px;
+  }
+
   /* 영상: 썸네일을 영상 상자처럼 */
   .sheet .print-link {
     display: flex;
@@ -421,6 +425,33 @@ main {
 
   .sheet .demo-note {
     font-size: 13px;
+  }
+
+  /* 첫 장: 아카이브 사이트 주소 */
+  .sheet .site-url {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sub);
+  }
+
+  .sheet .site-url a {
+    margin-left: 4px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* 마지막 장: 웹앱 열기 + 아카이브 사이트 */
+  .sheet .print-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* 인쇄에서는 그림자가 사각형으로 찍혀서 얇은 테두리로 */
+  .btn-ghost {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
   }
 
   /* 버튼 안에 실제 주소를 함께 찍음 */

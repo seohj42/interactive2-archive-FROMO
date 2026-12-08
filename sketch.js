@@ -1,5 +1,7 @@
 // 웹앱 주소 (웹앱 저장소 Fromo 의 GitHub Pages)
 const APP_URL = "https://seohj42.github.io/Fromo/";
+// 이 아카이브 사이트 주소 (PDF 첫 장과 마지막 장에 찍힘)
+const ARCHIVE_URL = "https://seohj42.github.io/interactive2-archive-FROMO/#ppt";
 
 document.querySelectorAll("[data-app-link]").forEach((a) => {
   a.href = APP_URL;
@@ -77,7 +79,16 @@ function buildPrintDoc(slideSrcs) {
     img.src = src;
     img.alt = "";
     img.className = "slide";
-    sheet("ppt", head, img);
+    if (i === 0) {
+      const site = document.createElement("p");
+      site.className = "site-url";
+      site.innerHTML = '아카이브 사이트 <a></a>';
+      site.lastChild.href = ARCHIVE_URL;
+      site.lastChild.textContent = ARCHIVE_URL;
+      sheet("ppt", head, site, img);
+    } else {
+      sheet("ppt", head, img);
+    }
   });
 
   const video = document.getElementById("video");
@@ -88,6 +99,17 @@ function buildPrintDoc(slideSrcs) {
   thumb.append(link.querySelector("img"));
   link.prepend(thumb);
   const actions = video.querySelector(".page-actions").cloneNode(true);
+  // 웹앱 열기 옆에 아카이브 사이트 바로가기
+  const row = document.createElement("div");
+  row.className = "print-buttons";
+  const siteBtn = document.createElement("a");
+  siteBtn.className = "btn btn-ghost";
+  siteBtn.href = ARCHIVE_URL;
+  siteBtn.dataset.printUrl = ARCHIVE_URL;
+  siteBtn.textContent = "아카이브 사이트";
+  const appBtn = actions.querySelector(".btn");
+  appBtn.replaceWith(row);
+  row.append(appBtn, siteBtn);
   sheet("video", title, link, actions);
 
   document.querySelector(".print-doc")?.remove();
