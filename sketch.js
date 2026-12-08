@@ -46,4 +46,50 @@ showPage(location.hash.slice(1), false);
     imgs.push(img);
   }
   if (imgs.length) box.replaceChildren(...imgs);
+  buildPrintDoc(imgs.map((im) => im.src));
 })();
+
+// PDF 저장용 화면: 상단 바가 있는 홈페이지 한 장씩 (슬라이드마다 한 장 + 영상 한 장)
+function buildPrintDoc(slideSrcs) {
+  const doc = document.createElement("div");
+  doc.className = "print-doc";
+  doc.setAttribute("aria-hidden", "true");
+  const top = document.querySelector("body > .top");
+
+  function sheet(tab, ...children) {
+    const el = document.createElement("section");
+    el.className = "sheet";
+    const head = top.cloneNode(true);
+    head.querySelectorAll("[data-tab]").forEach((t) => t.classList.toggle("is-active", t.dataset.tab === tab));
+    const body = document.createElement("div");
+    body.className = "sheet-body";
+    body.append(...children);
+    el.append(head, body);
+    doc.append(el);
+  }
+
+  slideSrcs.forEach((src, i) => {
+    const head = document.createElement("div");
+    head.className = "page-head";
+    head.innerHTML = '<h2 class="page-title">PPT</h2><span class="page-count"></span>';
+    head.lastChild.textContent = i + 1 + " / " + slideSrcs.length;
+    const img = new Image();
+    img.src = src;
+    img.alt = "";
+    img.className = "slide";
+    sheet("ppt", head, img);
+  });
+
+  const video = document.getElementById("video");
+  const title = video.querySelector(".page-title").cloneNode(true);
+  const link = video.querySelector(".print-link").cloneNode(true);
+  const thumb = document.createElement("span");
+  thumb.className = "thumb";
+  thumb.append(link.querySelector("img"));
+  link.prepend(thumb);
+  const actions = video.querySelector(".page-actions").cloneNode(true);
+  sheet("video", title, link, actions);
+
+  document.querySelector(".print-doc")?.remove();
+  document.body.append(doc);
+}

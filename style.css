@@ -226,8 +226,19 @@ main {
 
 .page-actions {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   margin-top: 56px;
+}
+
+/* 웹앱 열기 아래 데모 기능 안내 */
+.demo-note {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--sub);
+  text-align: center;
 }
 
 /* PPT */
@@ -293,95 +304,131 @@ main {
   }
 }
 
-/* PDF 로 저장할 때: 두 페이지를 모두 이어서 찍음 */
+/* PDF 로 저장할 때 (인쇄 전용 화면, sketch.js 의 buildPrintDoc 이 만듦) */
+.print-doc,
+.print-link {
+  display: none;
+}
+
 @media print {
-  /* 슬라이드가 16:9 라서 가로 용지에 한 장씩 */
   @page {
     size: A4 landscape;
-    margin: 12mm;
+    margin: 0;
   }
 
+  :root {
+    --max: 960px;
+  }
+
+  html,
   body {
-    background: #fff;
-    font-size: 13px;
+    background: var(--bg);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  .top {
-    display: none;
-  }
-
+  /* 화면용 페이지는 숨기고 인쇄용 화면만 */
+  body > .top,
   main {
-    padding: 0;
+    display: none !important;
   }
 
-  .page[hidden] {
-    display: block !important;
-  }
-
-  .page {
-    padding: 0 0 24px;
-  }
-
-  #video {
-    break-before: page;
-  }
-
-  .slide,
-  .video-frame {
-    box-shadow: none;
-    border: 1px solid var(--line);
-    break-inside: avoid;
-  }
-
-  .slides {
-    gap: 0;
-  }
-
-  .slide + .slide {
-    break-before: page;
-  }
-
-  /* 버튼과 링크 뒤에 실제 주소를 함께 찍음 */
-  a[data-print-url]::after {
-    content: "(" attr(data-print-url) ")";
-    margin-left: 6px;
-    font-size: 11px;
-    font-weight: 400;
-  }
-
-  .btn-primary {
-    color: var(--red);
-    background: none;
-    border: 1.5px solid var(--red);
-  }
-
-  .page-actions {
-    margin-top: 24px;
-  }
-
-  .btn-sub {
-    display: none;
-  }
-
-  .print-link {
+  .print-doc {
     display: block;
-    margin-top: 16px;
-    font-size: 12px;
-    color: var(--navy);
   }
 
-  .print-link img {
+  /* 한 장 = 상단 바 + 내용 */
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    width: 297mm;
+    height: 210mm;
+    overflow: hidden;
+    background: var(--bg);
+    break-after: page;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+
+  .sheet .top {
+    position: static;
+    flex: none;
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+
+  /* 인쇄에서 그림자가 사각형으로 찍혀서 선택된 탭은 그림자 없이 */
+  .sheet .tab.is-active {
+    box-shadow: none;
+  }
+
+  .sheet-body {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-top: 28px;
+  }
+
+  .sheet .page-count {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet .slide {
+    margin-top: 22px;
+  }
+
+  /* 영상: 썸네일을 영상 상자처럼 */
+  .sheet .print-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .sheet .thumb {
+    position: relative;
+    display: block;
+    width: 720px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: var(--shadow);
+  }
+
+  .sheet .thumb img {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    background: #000;
-    margin-bottom: 8px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
   }
 
-  /* 인쇄에서는 영상이 재생되지 않으니 썸네일과 주소로 대신 */
-  .video-frame {
-    display: none;
+
+  .sheet .print-link a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .sheet .page-actions {
+    margin-top: 26px;
+    gap: 10px;
+  }
+
+  .sheet .demo-note {
+    font-size: 13px;
+  }
+
+  /* 버튼 안에 실제 주소를 함께 찍음 */
+  .sheet a[data-print-url]::after {
+    content: attr(data-print-url);
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.85;
   }
 }
